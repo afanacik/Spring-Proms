@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Весенние Промпты</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f8e8ff 0%, #ffe0f0 20%, #fff0e0 40%, #e0fff0 60%, #e0f0ff 80%, #f0e0ff 100%);
+            background-size: 400% 400%;
+            animation: bgFlow 18s ease infinite;
+            min-height: 100vh;
+            padding: 30px 20px 80px;
+        }
+
+        @keyframes bgFlow {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 50% 100%; }
+            50%  { background-position: 100% 50%; }
+            75%  { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container { max-width: 980px; margin: 0 auto; }
+
+        /* ── HEADER ── */
+        .header {
+            text-align: center;
+            padding: 50px 30px 40px;
+            margin-bottom: 36px;
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(18px);
+            border-radius: 28px;
+            border: 2px solid rgba(255,255,255,0.7);
+            box-shadow: 0 8px 40px rgba(180,120,220,0.18);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(120deg,
+                rgba(255,182,255,0.18),
+                rgba(255,220,150,0.18),
+                rgba(180,255,200,0.18),
+                rgba(150,200,255,0.18));
+            background-size: 300% 300%;
+            animation: bgFlow 10s ease infinite;
+            border-radius: inherit;
+        }
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8em, 4vw, 3em);
+            background: linear-gradient(90deg, #c060d0, #e0608a, #e08030, #30b080, #3070d0, #a040c0);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textFlow 6s linear infinite;
+            position: relative; z-index: 1;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #7a5080;
+            font-size: 1.05em;
+            font-weight: 300;
+            position: relative; z-index: 1;
+        }
+        @keyframes textFlow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 36px 40px;
+            margin-bottom: 26px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 32px rgba(180,120,220,0.13);
+            border: 1.5px solid rgba(255,255,255,0.8);
+            opacity: 0;
+            animation: rise 0.7s ease forwards;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 48px rgba(180,120,220,0.25);
+        }
+        .card:nth-child(1){ animation-delay:.1s }
+        .card:nth-child(2){ animation-delay:.2s }
+        .card:nth-child(3){ animation-delay:.3s }
+        .card:nth-child(4){ animation-delay:.4s }
+        .card:nth-child(5){ animation-delay:.5s }
+
+        /* rainbow top bar */
+        .card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg,
+                #ff80c0, #ffb060, #ffe050, #60d890, #60b8ff, #b060ff, #ff80c0);
+            background-size: 300% 100%;
+            animation: textFlow 5s linear infinite;
+        }
+
+        /* hover glow border */
+        .card::after {
+            content: '';
+            position: absolute; inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(45deg,
+                #ff80c0, #ffb060, #60d890, #60b8ff, #b060ff, #ff80c0);
+            background-size: 300% 300%;
+            animation: bgFlow 8s ease infinite;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity .4s;
+        }
+        .card:hover::after { opacity: .25; }
+
+        @keyframes rise {
+            from { opacity:0; transform: translateY(24px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+
+        /* ── NUMBER BADGE ── */
+        .badge {
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,
+                #ff80c0 0%, #ffb060 25%, #ffe050 50%, #60d890 75%, #60b8ff 100%);
+            background-size: 300% 300%;
+            animation: bgFlow 7s ease infinite;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.5em;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(180,120,220,0.35);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .badge::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,.3), transparent);
+            animation: shine 2.5s infinite;
+        }
+        @keyframes shine {
+            0%   { transform: translateX(-120%) rotate(45deg); }
+            100% { transform: translateX(120%) rotate(45deg); }
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            color: #3d2050;
+            font-weight: 700;
+        }
+
+        /* ── PROMPT TEXT ── */
+        .prompt {
+            color: #4a3060;
+            font-size: 0.97em;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* inline colour pill */
+        .pill {
+            display: inline;
+            background: linear-gradient(90deg,
+                #ff80c0, #ffb060, #ffe050, #60d890, #60b8ff, #b060ff);
+            background-size: 300% 100%;
+            animation: textFlow 4s linear infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* ── PRINT BUTTON ── */
+        .fab {
+            position: fixed; bottom: 30px; right: 30px;
+            background: linear-gradient(135deg,
+                #ff80c0, #ffb060, #60d890, #60b8ff, #b060ff);
+            background-size: 300% 300%;
+            animation: bgFlow 6s ease infinite;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1em;
+            padding: 16px 32px;
+            border: none; border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(180,120,220,.45);
+            transition: transform .3s, box-shadow .3s;
+            z-index: 1000;
+            text-shadow: 0 1px 4px rgba(0,0,0,.2);
+        }
+        .fab:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 14px 38px rgba(180,120,220,.65);
+        }
+
+        @media print {
+            body { background: #fff; }
+            .fab { display: none; }
+            .card { page-break-inside: avoid; box-shadow: none; opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>🌸 Весенние Портретные Промпты 🌸</h1>
+        <p>Коллекция для создания кинематографичных весенних портретов</p>
+    </div>
+
+    <!-- 1 -->
+    <div class="card">
+        <div class="card-head">
+            <div class="badge">1</div>
+            <div class="card-title">💜 Сиреневый фон</div>
+        </div>
+        <div class="prompt">
+            <span class="pill">Создать кинематографичный яркий весенний портрет с мягкой глубиной резкости.</span> Лицо: Использовать загруженное лицо строго без изменений. 100% точность черт лица. Естественная текстура кожи. Без сглаживания. Без изменения формы. Без искусственного свечения. Положение и поза (как на фото): Портрет по пояс. Корпус развернут в сторону примерно на 45 градусов от камеры. Плечи мягко повернуты, одно плечо ближе к камере. Верх корпуса слегка наклонён вперёд, как будто момент пойман в живом движении. Лицо повернуто обратно к камере через плечо. Подбородок слегка приподнят. Взгляд направлен прямо в объектив. Выражение спокойное, уверенное. Очень лёгкая, едва заметная полуулыбка. Волосы естественно лежат, слегка тронуты тёплым весенним ветерком. Одежда: Белая лёгкая шифоновая блузка. Аккуратные сиреневые узоры или нежная вышивка в лавандовых оттенках. Ткань воздушная, мягкая, слегка просвечивающаяся на свету. Фон: Пышные кусты цветущей сирени. Насыщенные лавандовые соцветия. Глубокая свежая зелень листвы. Фон яркий, живой, весенний. Сильная малая глубина резкости. Фон полностью размыт, мягкое кремовое боке. Атмосфера свежести и лёгкости. Свет: Мягкий естественный дневной свет. Равномерное освещение лица. Лёгкая контровая подсветка по волосам и плечам. Без резких теней. Композиция: Центрированная композиция. Тонкая чистая белая рамка по периметру. Дополнительное расширенное белое поле снизу для размещения текста. Плоское минималистичное оформление. Без теней. Без градиента. Без 3D-эффектов. Без постерного дизайна. Без надписей. Без коллажей. Ультра-фотореализм 8K. Художественная фотография. Объектив 85mm. Естественная цветокоррекция. Без артефактов ИИ.
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+        <div class="card-head">
+            <div class="badge">2</div>
+            <div class="card-title">🌿 Берёзовая роща</div>
+        </div>
+        <div class="prompt">
+            <span class="pill">Создать кинематографичный яркий весенний портрет с мягкой глубиной резкости.</span> Лицо: Использовать загруженное лицо строго без изменений. 100% точность черт. Естественная текстура кожи. Без сглаживания. Без изменения формы лица. Без искусственного свечения. Положение и поза: Портрет по пояс. Корпус слегка развернут в сторону — примерно на 30 градусов от камеры. Плечи мягко повернуты, одно плечо чуть ближе к камере. Спина прямая, поза спокойная и уверенная. Лицо повернуто обратно к камере. Подбородок на естественном уровне. Прямой взгляд в объектив. Очень лёгкая, едва заметная улыбка. Выражение мягкое, спокойное, уверенное. Волосы свободно лежат, слегка приподняты тёплым весенним ветром. Одежда: Лёгкая шифоновая блузка яркого весеннего оттенка — белая с розовыми и сиреневыми узорами. Ткань воздушная, слегка движется. Фон: Солнечная берёзовая роща в полном весеннем цвете. Белые стволы берёз читаются в размытии. Очень сочная свежая зелень. Яркий, живой свет. В траве нежно цветут белые ландыши — маленькие колокольчики на тонких стеблях. Ландыши расположены естественно, как часть весенней лесной поляны. Трава и листья светятся на солнце. Фон полностью размыт, выраженное боке, сильная малая глубина резкости. Атмосфера — свежесть, свет, весенний воздух. Свет: Мягкий естественный дневной свет. Лицо равномерно освещено. Лёгкая контровая подсветка по волосам и плечам. Без резких теней. Композиция: Центрированная композиция. Тонкая ровная белая рамка по периметру. Дополнительное белое поле снизу для текста. Без теней. Без градиентов. Без 3D-эффектов. Без надписей и коллажей. Ультра-фотореализм 8K. Художественная фотография. Объектив 85mm. Естественная цветокоррекция. Без артефактов.
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+        <div class="card-head">
+            <div class="badge">3</div>
+            <div class="card-title">🌷 Весенний портрет</div>
+        </div>
+        <div class="prompt">
+            <span class="pill">Создать кинематографичный яркий весенний портрет с мягкой глубиной резкости.</span> Лицо: Использовать загруженное лицо строго без изменений. 100% точность черт лица. Естественная текстура кожи. Без сглаживания. Без изменения формы. Без искусственного свечения. Основной портрет: Портрет по пояс. Лёгкий поворот корпуса на 3/4 к камере. Мягкий уверенный взгляд. Едва заметная полуулыбка. Волосы слегка развеваются тёплым весенним ветерком. Лёгкая шифоновая блузка с нежным розово-зелёным цветочным принтом. Фон: Размытый весенний сад. Тюльпаны, сирень, свежая зелень. Сильная малая глубина резкости. Фон полностью вне фокуса. Свет: Мягкий естественный дневной свет. Лёгкая контровая подсветка по волосам. Без резких теней. Центрированная композиция. Тонкая аккуратная белая рамка по периметру изображения. Дополнительное расширенное белое поле снизу для размещения текста. Плоское минималистичное оформление. Без теней. Без градиента фона. Без 3D-рамки. Без постерного дизайна. Без надписей. Без коллажа. Только плоская белая рамка. Ультра-фотореализм 8K. Художественная фотография. Объектив 85mm. Естественная цветокоррекция. Без артефактов ИИ.
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+        <div class="card-head">
+            <div class="badge">4</div>
+            <div class="card-title">🌸 Нарциссы и тюльпаны</div>
+        </div>
+        <div class="prompt">
+            <span class="pill">Создать кинематографичный весенний портрет с мягкой глубиной резкости.</span> Лицо: Использовать загруженное лицо строго без изменений. 100% точность черт лица. Естественная текстура кожи. Без сглаживания. Без изменения формы. Без искусственного свечения. Положение и поза: Портрет по пояс. Женщина стоит почти прямо лицом к камере. Верх корпуса едва заметно развернут вправо, плечи расслабленные и открытые. Голова держится прямо. Поза спокойная и уверенная. Прямой взгляд в объектив. Мягкая, тёплая, едва заметная улыбка — расслабленные губы, спокойное выражение. Волосы мягко обрамляют лицо, слегка тронуты тёплым весенним ветерком. Одежда: Лёгкая шифоновая блузка кремового оттенка. Нежный цветочный принт с нарциссами и тюльпанами. Рисунок аккуратный, изящный, без перегруза. Ткань воздушная, слегка просвечивающаяся на свету. Фон: Размытый цветущий весенний сад. Цветущие деревья с белыми и нежно-розовыми соцветиями. Свежая зелень. Лепестки на солнце создают мягкое кремовое боке. Сильная малая глубина резкости. Фон полностью вне фокуса. Свет: Мягкий естественный дневной свет. Равномерное освещение лица. Лёгкая контровая подсветка по волосам и плечам. Без резких теней. Композиция: Центрированная композиция. Тонкая аккуратная белая рамка по периметру. Дополнительное расширенное белое поле снизу для размещения текста. Плоское минималистичное оформление. Без теней. Без градиента. Без 3D-эффектов. Без постерного дизайна. Без надписей. Без коллажей. Только плоская белая рамка. Ультра-фотореализм 8K. Художественная фотография. Объектив 85mm. Естественная цветокоррекция. Без артефактов ИИ.
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+        <div class="card-head">
+            <div class="badge">5</div>
+            <div class="card-title">🌬️ Без рамки — Растворение в весне</div>
+        </div>
+        <div class="prompt">
+            <span class="pill">Создать кинематографичный яркий весенний портрет с эффектом растворения фона в воздухе.</span> Субъект: Использовать загруженное лицо строго без изменений. 100% точность черт. Естественная текстура кожи. Без сглаживания, без изменения формы, без искусственного свечения. Основной портрет: Портрет по пояс. Лёгкий поворот 3/4 к камере. Мягкий уверенный взгляд. Очень лёгкая полуулыбка. Волосы слегка движутся, будто их касается тёплый весенний ветер. Главный образ — полностью в цвете. Натуральный тон кожи. Живые глаза. Глубокий, но мягкий свет. Ключевой приём: Фон не контрастирует. Он растворяется, как воспоминание. Позади — размытое весеннее яркое цветение сада: тюльпаны, нарциссы, сирень, молодая зелень, нежные ветви. Но не чётко. А лицо чёткое. А как будто сквозь утренний воздух. Сильная глубина резкости — фон уходит в мягкое боке. Никаких рамок. Никаких кругов. Никакого коллажа. Только один эффект: цветной живой портрет на фоне растворяющейся весны. Свет: Мягкий естественный дневной свет. Небольшая подсветка сзади — тонкий ореол по волосам. Нежные блики в глазах. Без жёстких теней. Настроение: Тишина. Воздух. Спокойная сила. Весна как состояние. Ultra high resolution. Fine-art photography. Глубина резкости. Профессиональный объектив 85mm. Мягкая кинематографичная цветокоррекция.
+        </div>
+    </div>
+
+</div>
+
+<button class="fab" onclick="window.print()">📥 Скачать PDF</button>
+</body>
+</html>
